@@ -1,0 +1,86 @@
+/* ===== SITE FOOTER ===== */
+
+.site-footer {
+  background: #0f172a;
+  color: #cbd5e1;
+  padding-top: 48px;
+  border-top: 3px solid #1b75bc;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 32px;
+  padding-bottom: 36px;
+}
+
+.site-footer .logo {
+  display: inline-block;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-decoration: none;
+  margin-bottom: 10px;
+}
+
+.site-footer .logo span {
+  color: #f39200;
+}
+
+.footer-grid p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #94a3b8;
+  margin: 0;
+  max-width: 280px;
+}
+
+.footer-grid h4 {
+  font-size: 13.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  margin: 0 0 14px;
+}
+
+.footer-grid div > a:not(.logo) {
+  display: block;
+  font-size: 14px;
+  color: #94a3b8;
+  text-decoration: none;
+  margin-bottom: 9px;
+  transition: color 0.15s ease;
+}
+
+.footer-grid div > a:not(.logo):hover {
+  color: #f39200;
+}
+
+.footer-bottom {
+  border-top: 1px solid #1e293b;
+  padding: 18px 20px;
+  text-align: center;
+}
+
+.footer-bottom p {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* ===== FOOTER RESPONSIVE BREAKPOINTS ===== */
+@media (max-width: 860px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (max-width: 520px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}

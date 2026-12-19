@@ -1,0 +1,14 @@
+[
+  { "code": "US", "name": "United States" },
+  { "code": "UK", "name": "United Kingdom" },
+  { "code": "DE", "name": "Germany" },
+  { "code": "CA", "name": "Canada" },
+  { "code": "AU", "name": "Australia" },
+  { "code": "JP", "name": "Japan" },
+  { "code": "CN", "name": "China" },
+  { "code": "FR", "name": "France" },
+  { "code": "NL", "name": "Netherlands" },
+  { "code": "SE", "name": "Sweden" },
+  { "code": "CH", "name": "Switzerland" },
+  { "code": "SG", "name": "Singapore" }
+]

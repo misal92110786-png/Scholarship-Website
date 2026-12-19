@@ -1,0 +1,470 @@
+/* ===== IBM THINK STYLE EDITORIAL DETAIL LAYOUT ===== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+.oc-detail-page {
+  background: #ffffff;
+  padding: 36px 0 72px;
+}
+
+/* Three-Column Editorial Grid */
+.ibm-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 280px;
+  gap: 44px;
+  align-items: start;
+}
+
+/* LEFT RAIL: SECTION NAVIGATION */
+.ibm-left-rail {
+  position: sticky;
+  top: 72px;
+  padding-top: 4px;
+}
+
+.ibm-rail-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #525252;
+  padding: 0 12px 10px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.ibm-rail-nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.ibm-rail-nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #525252;
+  text-decoration: none;
+  border-right: 3px solid transparent;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.ibm-rail-nav a span {
+  font-size: 10px;
+  color: #8d8d8d;
+}
+
+.ibm-rail-nav a:hover {
+  color: #161616;
+  background: #f4f4f4;
+}
+
+.ibm-rail-nav a.active {
+  color: #161616;
+  font-weight: 600;
+  border-right-color: #0f62fe;
+}
+
+/* CENTER: EDITORIAL ARTICLE */
+.ibm-article {
+  max-width: 68ch;
+}
+
+.oc-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #525252;
+  margin-bottom: 16px;
+}
+
+.oc-breadcrumb a {
+  color: #0f62fe;
+  text-decoration: none;
+}
+
+.oc-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.oc-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ibm-title {
+  font-size: 36px;
+  font-weight: 300;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: #161616;
+  margin: 0 0 14px;
+}
+
+.ibm-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  font-size: 14px;
+  color: #525252;
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.ibm-meta a {
+  color: #0f62fe;
+  text-decoration: none;
+}
+
+.ibm-meta a:hover {
+  text-decoration: underline;
+}
+
+.ibm-body {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.ibm-section {
+  scroll-margin-top: 76px;
+}
+
+.ibm-section h2 {
+  font-size: 21px;
+  font-weight: 400;
+  color: #161616;
+  margin: 0 0 12px;
+  letter-spacing: -0.01em;
+}
+
+.ibm-section p {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.68;
+  color: #161616;
+  margin: 0 0 14px;
+}
+
+.ibm-section p:last-child {
+  margin-bottom: 0;
+}
+
+/* IBM-Style Inline Links: Blue ONLY for actual clickable <a> tags */
+.ibm-section p a,
+.ibm-list li a {
+  color: #0f62fe;
+  text-decoration: none;
+  font-weight: 400;
+}
+
+.ibm-section p a:hover,
+.ibm-list li a:hover {
+  text-decoration: underline;
+  color: #0353e9;
+}
+
+.ibm-list {
+  margin: 8px 0 0 20px;
+  padding: 0;
+  list-style-type: disc;
+}
+
+.ibm-list li {
+  font-size: 16px;
+  line-height: 1.68;
+  color: #161616;
+  margin-bottom: 8px;
+}
+
+/* Regular bold text stays dark (not blue, so it isn't mistaken for a link) */
+.ibm-list li strong,
+.ibm-section p strong {
+  color: #161616;
+  font-weight: 600;
+}
+
+/* Official Submission Section */
+.ibm-submission-block {
+  padding-top: 24px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.oc-apply-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.oc-btn-apply {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 20px;
+  background: #0f62fe;
+  color: #ffffff;
+  border: 1px solid #0f62fe;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.oc-btn-apply:hover {
+  background: #0353e9;
+}
+
+.oc-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  background: #ffffff;
+  color: #0f62fe;
+  border: 1px solid #0f62fe;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.oc-btn-secondary:hover {
+  background: #edf5ff;
+}
+
+.oc-btn-full {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ===== RED & GREEN ACTION BUTTONS, SOCIAL SHARE & AUTHOR BIO ===== */
+.oc-btn-apply-red,
+.oc-btn-official-green {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 22px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.oc-btn-apply-red {
+  background: #e53935;
+}
+
+.oc-btn-official-green {
+  background: #68b849;
+}
+
+.oc-btn-apply-red:hover,
+.oc-btn-official-green:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  color: #ffffff;
+}
+
+/* Social Share Row */
+.oc-share-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.oc-share-label {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #161616;
+}
+
+.oc-share-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.oc-share-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  text-decoration: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.oc-share-btn:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+  color: #ffffff;
+}
+
+.oc-share-fb { background: #3b5998; }
+.oc-share-tw { background: #1da1f2; }
+.oc-share-li { background: #0077b5; }
+.oc-share-wa { background: #25d366; }
+
+/* Dark Author Bio Card */
+.oc-author-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #22252a;
+  color: #ffffff;
+  padding: 18px 22px;
+  border-radius: 6px;
+  margin-top: 26px;
+}
+
+.oc-author-avatar {
+  width: 54px;
+  height: 54px;
+  min-width: 54px;
+  border-radius: 50%;
+  background: #1b75bc;
+  border: 2px solid #f39200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.oc-author-name {
+  display: inline-block;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #4ea8de;
+  text-decoration: none;
+  margin-bottom: 4px;
+}
+
+.oc-author-name:hover {
+  text-decoration: underline;
+}
+
+.oc-author-role {
+  font-size: 13.5px;
+  color: #d1d5db;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* RIGHT RAIL: IBM-STYLE LIGHT GRAY GUIDE CARD */
+.ibm-right-rail {
+  position: sticky;
+  top: 72px;
+}
+
+.ibm-guide-card {
+  background: #f4f4f4;
+  padding: 24px 22px;
+  border-top: 2px solid #0f62fe;
+}
+
+.ibm-guide-kicker {
+  font-size: 12px;
+  font-weight: 600;
+  color: #525252;
+  margin-bottom: 8px;
+}
+
+.ibm-guide-deadline {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #161616;
+  margin: 0 0 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.ibm-guide-deadline span {
+  color: #da1e28;
+  font-weight: 600;
+}
+
+.ibm-facts-dl {
+  margin: 0 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ibm-facts-dl div {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.ibm-facts-dl div:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.ibm-facts-dl dt {
+  font-size: 12px;
+  color: #525252;
+  margin-bottom: 2px;
+}
+
+.ibm-facts-dl dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #161616;
+}
+
+.ibm-guide-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (max-width: 1040px) {
+  .ibm-layout {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 28px;
+  }
+  .ibm-left-rail {
+    display: none;
+  }
+}
+
+@media (max-width: 780px) {
+  .ibm-layout {
+    grid-template-columns: 1fr;
+  }
+  .ibm-right-rail {
+    position: static;
+  }
+  .ibm-title {
+    font-size: 28px;
+  }
+}

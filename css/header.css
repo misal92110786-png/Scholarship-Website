@@ -1,0 +1,365 @@
+/* ===== TOP LOGO BAR & BLUE NAVIGATION HEADER ===== */
+
+.oc-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+/* White Top Brand Bar */
+.oc-topbar {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 14px 0;
+}
+
+.oc-logo {
+  display: inline-block;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #1b75bc;
+  text-decoration: none;
+  line-height: 1.1;
+}
+
+.oc-logo span {
+  color: #f39200;
+}
+
+/* Sticky Primary Blue Navigation Bar */
+.oc-navbar {
+  background: #1b75bc;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+}
+
+.oc-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  position: relative;
+}
+
+/* Mobile Hamburger Button (Hidden on Desktop) */
+.oc-menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+}
+
+.oc-menu-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Desktop Horizontal Links */
+.oc-nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.oc-nav-links > a,
+.oc-dropbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.oc-nav-links > a:hover,
+.oc-dropdown:hover .oc-dropbtn {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.oc-nav-links > a.active {
+  background: #114a78;
+  color: #f39200;
+}
+
+/* Scholarships Dropdown */
+.oc-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.oc-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 220px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #f39200;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+  z-index: 1050;
+  padding: 6px 0;
+}
+
+.oc-dropdown:hover .oc-dropdown-menu,
+.oc-dropdown:focus-within .oc-dropdown-menu {
+  display: block;
+}
+
+.oc-dropdown-menu a {
+  display: block;
+  padding: 10px 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1e293b;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.oc-dropdown-menu a:hover {
+  background: #eff6ff;
+  color: #1b75bc;
+}
+
+/* Right Search Icon Button */
+.oc-search-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  text-decoration: none;
+  transition: background 0.15s ease;
+  flex-shrink: 0;
+}
+
+.oc-search-icon:hover {
+  background: #f39200;
+  color: #ffffff;
+}
+
+/* ===== MOBILE NAVIGATION BREAKPOINT ===== */
+@media (max-width: 900px) {
+  .oc-menu-toggle {
+    display: inline-flex;
+  }
+
+  .oc-nav-links {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #1b75bc;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.22);
+    padding: 8px 0;
+  }
+
+  .oc-nav-links.open {
+    display: flex;
+  }
+
+  .oc-nav-links > a,
+  .oc-dropbtn {
+    padding: 12px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: space-between;
+  }
+
+  .oc-dropdown {
+    display: block;
+    width: 100%;
+  }
+
+  .oc-dropdown-menu {
+    position: static;
+    box-shadow: none;
+    border: none;
+    border-radius: 0;
+    background: #114a78;
+    padding: 0;
+  }
+
+  .oc-dropdown-menu a {
+    color: rgba(255, 255, 255, 0.9);
+    padding: 10px 32px;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .oc-dropdown-menu a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f39200;
+  }
+}
+
+/* ===== OPPORTUNITIESORBIT LOGO & CENTERED SOCIAL BAR ===== */
+.oc-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.oc-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.oc-logo-icon {
+  flex-shrink: 0;
+  display: block;
+}
+
+.oc-logo-text {
+  font-size: 24px;
+  font-weight: 800;
+  color: #1b75bc;
+  letter-spacing: -0.02em;
+}
+
+.oc-logo-text span {
+  color: #f39200;
+}
+
+/* Middle Social Buttons */
+.oc-topbar-social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.oc-social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.oc-social-pill:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  color: #ffffff;
+}
+
+.oc-pill-wa {
+  background: #25d366;
+}
+
+.oc-pill-ig {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+/* Balances the logo width so buttons sit dead-center on desktop */
+.oc-topbar-spacer {
+  width: 220px;
+}
+
+@media (max-width: 960px) {
+  .oc-topbar-spacer {
+    display: none;
+  }
+  .oc-topbar-inner {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 520px) {
+  .oc-logo-text {
+    font-size: 20px;
+  }
+  .oc-social-pill {
+    font-size: 12px;
+    padding: 7px 12px;
+  }
+}
+/* ===== COMPACT 5-BUTTON SOCIAL BAR ===== */
+.oc-topbar-social {
+  gap: 8px;
+}
+
+.oc-social-pill {
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.oc-pill-fb {
+  background: #1877f2;
+}
+
+.oc-pill-li {
+  background: #0a66c2;
+}
+
+.oc-pill-tt {
+  background: #111111;
+}
+
+/* Smaller spacer so all 5 buttons have room without wrapping */
+.oc-topbar-spacer {
+  width: 60px;
+}
+/* ===== "FOLLOW US ON" LABEL ===== */
+.oc-follow-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  margin-right: 4px;
+  white-space: nowrap;
+}
+
+.oc-follow-label svg {
+  color: #1b75bc; /* Matches your OpportunitiesOrbit blue */
+  flex-shrink: 0;
+}
+
+/* Hide label on narrow mobile screens so buttons stay tidy */
+@media (max-width: 768px) {
+  .oc-follow-label {
+    display: none;
+  }
+}

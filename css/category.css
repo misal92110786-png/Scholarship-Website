@@ -1,0 +1,117 @@
+/* ===== CATEGORY HERO ===== */
+.category-hero {
+  background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+  color: #fff;
+  padding: 2.5rem 0 2rem;
+}
+
+.category-hero .breadcrumb {
+  color: rgba(255,255,255,0.8);
+  font-size: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+.category-hero .breadcrumb a {
+  color: rgba(255,255,255,0.9);
+}
+.category-hero .breadcrumb a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.category-hero .breadcrumb span { margin: 0 0.4rem; }
+
+.category-hero-inner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.category-icon {
+  font-size: 3rem;
+  line-height: 1;
+  background: rgba(255,255,255,0.15);
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+
+.category-hero h1 {
+  font-size: 2rem;
+  margin-bottom: 0.4rem;
+  line-height: 1.2;
+}
+
+.category-hero p {
+  opacity: 0.9;
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.category-count {
+  font-size: 0.9rem !important;
+  opacity: 0.75 !important;
+  font-weight: 500;
+}
+
+/* ===== PAGE ===== */
+.category-page {
+  padding: 2rem 0 4rem;
+}
+
+/* ===== TOOLBAR ===== */
+.category-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.toolbar-filters {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.sort-select {
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  background: #fff;
+  cursor: pointer;
+  outline: none;
+  color: var(--text);
+}
+.sort-select:focus { border-color: var(--primary); }
+
+/* ===== OTHER CATEGORIES ===== */
+.other-categories {
+  margin-top: 4rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.other-categories h2 {
+  font-size: 1.35rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+  .category-hero h1 { font-size: 1.5rem; }
+  .category-icon { width: 60px; height: 60px; font-size: 2rem; }
+  .category-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .toolbar-filters { flex-direction: column; }
+  .sort-select { width: 100%; }
+}

@@ -1,0 +1,27 @@
+/* ===== SKELETON LOADING ===== */
+.skeleton {
+  background: linear-gradient(90deg, #f1f5f9 0%, #e2e8f0 50%, #f1f5f9 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: 6px;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.skeleton-card .sk-tag { height: 18px; width: 70px; }
+.skeleton-card .sk-title { height: 22px; width: 85%; }
+.skeleton-card .sk-title-2 { height: 22px; width: 60%; }
+.skeleton-card .sk-org { height: 14px; width: 50%; }
+.skeleton-card .sk-meta { height: 14px; width: 100%; margin-top: auto; }

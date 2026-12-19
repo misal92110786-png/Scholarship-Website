@@ -1,0 +1,14 @@
+[
+  { "slug": "scholarships", "name": "Scholarships", "icon": "🎓", "description": "Funded study programs for Bachelor's, Master's and PhD students worldwide." },
+  { "slug": "internships", "name": "Internships", "icon": "💼", "description": "Gain hands-on experience at top companies and organizations." },
+  { "slug": "fellowships", "name": "Fellowships", "icon": "🏅", "description": "Prestigious fellowships for researchers, leaders and professionals." },
+  { "slug": "exchange-programs", "name": "Exchange Programs", "icon": "🌍", "description": "Study abroad for a semester or year through exchange programs." },
+  { "slug": "competitions", "name": "Competitions", "icon": "🏆", "description": "Win prizes and recognition by competing in global challenges." },
+  { "slug": "conferences", "name": "Conferences", "icon": "🎤", "description": "Attend academic and professional conferences around the world." },
+  { "slug": "online-courses", "name": "Online Courses", "icon": "💻", "description": "Free and paid online courses from top universities." },
+  { "slug": "research", "name": "Research", "icon": "🔬", "description": "Funded research positions and grants for scholars." },
+  { "slug": "jobs", "name": "Jobs", "icon": "👔", "description": "Full-time and part-time opportunities at leading organizations." },
+  { "slug": "volunteering", "name": "Volunteering", "icon": "🤝", "description": "Make a difference through volunteer programs worldwide." },
+  { "slug": "grants", "name": "Grants", "icon": "💰", "description": "Financial grants for projects, research and initiatives." },
+  { "slug": "awards", "name": "Awards", "icon": "🥇", "description": "Prestigious awards recognizing excellence and achievement." }
+]
