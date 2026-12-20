@@ -390,13 +390,31 @@ function formatHeadingTitle(str) {
 // ===== INLINE LINKS =====
 
 function renderInlineLinks(text, op) {
-  let html = escapeHTML(text);
+  // Temporarily protect existing <a ...>...</a> tags before escaping HTML
+  const savedLinks = [];
+  const protectedText = String(text).replace(
+    /<a\s+[^>]*href=["']([^"']+)["'][^>]*>(.*?)<\/a>/gi,
+    (_, href, label) => {
+      const token = `__SAVED_LINK_${savedLinks.length}__`;
+      savedLinks.push(
+        `<a href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(label)}</a>`
+      );
+      return token;
+    }
+  );
+
+  let html = escapeHTML(protectedText);
 
   // Markdown links: [Official Website](https://example.com)
   html = html.replace(
     /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
     '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
   );
+
+  // Restore protected <a> tags
+  savedLinks.forEach((linkHtml, idx) => {
+    html = html.replace(`__SAVED_LINK_${idx}__`, linkHtml);
+  });
 
   // Automatically link official portal references
   const portalUrl = (
@@ -414,7 +432,6 @@ function renderInlineLinks(text, op) {
 
   return html;
 }
-
 
 // ===== SPLIT BENEFITS AND ELIGIBILITY =====
 

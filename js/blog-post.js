@@ -70,12 +70,12 @@ document.addEventListener('DOMContentLoaded', async () => {
           <a href="index.html">Home</a>
           <span>/</span>
           <div class="oc-dropdown">
-          <a href="blog.html" class="oc-dropbtn">BLOG &#9662;</a>
-          <div class="oc-dropdown-menu">
-            <a href="blog.html">All Articles</a>
-            <a href="blog.html?cat=Technology">Technology</a>
+            <a href="blog.html" class="oc-dropbtn">BLOG &#9662;</a>
+            <div class="oc-dropdown-menu">
+              <a href="blog.html">All Articles</a>
+              <a href="blog.html?cat=Technology">Technology</a>
+            </div>
           </div>
-        </div>
           <span>/</span>
           <span>${escapeHTML(post.category || 'Article')}</span>
         </nav>
@@ -265,6 +265,9 @@ function formatRichText(str) {
     /\[([^\]]+)\]\((https?:\/\/[^\s)]+|[^\s)]+\.html[^\s)]*)\)/g,
     '<a href="$2">$1</a>'
   );
+  // Convert **bold** markdown to <strong> tags
+  escaped = escaped.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  // Fallback: bold leading labels ending in a colon if not already wrapped in HTML
   escaped = escaped.replace(/^([^:<]{2,45}:)/, '<strong>$1</strong>');
   return escaped;
 }
