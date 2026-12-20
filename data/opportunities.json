@@ -187,152 +187,46 @@
     "dateAdded": "2025-12-15"
   },
 
+
 {
   "id": 9,
-  "title": "NIG-INTERN 2027: Summer Research Internship in Japan",
-  "slug": "nig-summer-research-internship-japan-2027",
+  "title": "NIG Summer Internship 2027 in Japan",
+  "organization": "National Institute of Genetics (NIG)",
   "category": "internships",
-  "organization": "National Institute of Genetics (NIG), Research Organization of Information and Systems, in collaboration with the Genetics Program at SOKENDAI",
   "country": "Japan",
   "city": "Mishima, Shizuoka",
-  "studyLevel": "Bachelor's, Master's (Prefinal-year students only)",
-  "field": "Life Sciences, Genetics, Genomics, Bioinformatics, Molecular Biology, Evolutionary Biology, Cell Biology, Neurobiology, Plant Biology, and Related Research Areas",
-  "funding": "Partially Funded",
-  "deadline": "January 4, 2027",
-  "deadlineNote": "The NIG-INTERN 2027 application portal opened on December 1, 2026. The final submission deadline is January 4, 2027, at 12:00 noon Japan Standard Time (JST). Applicants must complete their online applications and ensure that both recommendation letters are submitted through the official system before the deadline. Late or incomplete applications will not be considered. Applicants should contact their recommenders early to avoid missing the submission deadline.",
-  "duration": "Approximately 6 Weeks (June 14 – July 23, 2027)",
-  "internshipDates": {
-    "startDate": "2027-06-14",
-    "endDate": "2027-07-23"
-  },
-  "applicationPeriod": {
-    "openingDate": "2026-12-01",
-    "closingDate": "2027-01-04",
-    "closingTime": "12:00 PM",
-    "timezone": "Japan Standard Time (JST)"
-  },
-  "resultAnnouncement": "Late February 2027",
-  "featured": true,
+  "studyLevel": "Undergraduate, Master's",
+  "field": "Genetics, Bioinformatics, Molecular Biology, Biochemistry, Life Sciences, Biological Sciences",
+  "funding": "partially-funded",
+  "deadline": "2027-01-04",
+  "startDate": "2027-06-14",
+  "duration": "Approximately 40 days (June 14 to July 23, 2027)",
+  "eligibility": "Open to international applicants who reside outside Japan and meet the programme's pre-final-year academic requirement. Eligible applicants must be studying in an appropriate undergraduate or master's degree programme and have an interest in life sciences or related research. Students enrolled in PhD programmes are not eligible. Applicants should consult the official guidelines to confirm their academic-year eligibility.",
+  "benefits": "International airfare assistance: Eligible round-trip airfare expenses are supported up to JPY 200,000. | Travel insurance: Travel insurance is provided under the programme arrangements. | Research experience: Participants gain practical experience by working with researchers at the National Institute of Genetics. | Scientific learning: Interns have opportunities to develop research skills and interact with scientists. | Important: Accommodation, meals, domestic transportation, airport transfers and personal expenses are not fully covered and must be arranged by participants.",
+  "description": "INTRODUCTION:\nThe NIG Summer Internship 2027 in Japan is an international research opportunity offered by the National Institute of Genetics (NIG). It is designed for eligible undergraduate and master's students who want to gain practical research experience and explore scientific work in a professional Japanese research institution.\n\nPROGRAM OVERVIEW:\nThe programme is scheduled from June 14 to July 23, 2027, at the National Institute of Genetics in Mishima, Shizuoka, Japan. Selected interns work on research projects under the guidance of host researchers. This experience allows students to become familiar with research practices, scientific discussions and laboratory environments.\n\nRESEARCH OPPORTUNITIES:\nParticipants gain exposure to research activities in genetics and related life science disciplines. Depending on their assigned research project, interns may develop practical skills, learn scientific methods and interact with researchers. The experience can help students understand academic research and explore future opportunities in science.\n\nRESEARCH FIELDS:\nResearch areas include Bioinformatics, Biophysics and Structural Biology, Cell Biology, Developmental Biology, Evolutionary and Quantitative Biology, Genome Biology, Molecular Biology and Biochemistry, Neurobiology, and Plant Biology. Applicants should review the official NIG research information to understand the available laboratories and research interests.\n\nFINANCIAL SUPPORT:\nThe NIG Summer Internship is partially funded. Eligible participants may receive support for international round-trip airfare up to JPY 200,000, subject to programme rules and actual expenses. Travel insurance is also provided under the programme arrangements. The internship does not cover every expense, so applicants should prepare a personal budget before accepting an offer.\n\nACCOMMODATION AND OTHER EXPENSES:\nAccommodation at the NIG Guest House is approximately JPY 70,000 for 39 nights, according to the programme information. Participants are responsible for accommodation charges, meals, domestic transportation, airport transfers, personal expenses and any airfare costs above the support limit.\n\nELIGIBILITY CRITERIA:\nThe programme welcomes applicants of different nationalities who live outside Japan. Applicants must satisfy the pre-final-year requirement for an eligible undergraduate or master's degree programme at the time of application. They should have an interest in genetics, biology or related life science research. PhD students are not eligible. Applicants should verify their specific academic-year eligibility in the official application guidelines before applying.\n\nREQUIRED DOCUMENTS:\nMotivation statement: An English motivation letter or self-advertisement statement of no more than 500 words.\nCurriculum Vitae: A CV describing educational history from high school onwards and the applicant's current academic year.\nAcademic transcript: The latest available academic transcript. An English or Japanese translation is required if the original document is in another language.\nRecommendation letters: Two recommendation letters from teachers or academic referees, submitted directly by the recommenders through the designated online system.\n\nHOW TO APPLY:\nStep 1: Visit the official NIG internship application portal and register for an account.\nStep 2: Check your email for the application number and login information.\nStep 3: Log in and complete the online application form with accurate personal and academic details.\nStep 4: Write your motivation statement within the 500-word limit.\nStep 5: Upload your CV and latest academic transcript.\nStep 6: Ask two academic referees to submit their recommendation letters through the online system.\nStep 7: Review your application and ensure all required documents have been uploaded.\nStep 8: Submit the complete application before the closing deadline. Applications must be completed through the official portal; email applications are not accepted.\n\nSELECTION PROCESS:\nThe programme is competitive. Applications are evaluated by the organisers and relevant researchers based on factors such as academic background, motivation, research interests, application materials and suitability for available research projects. Meeting the eligibility requirements does not guarantee selection. Applicants should monitor official communications for selection updates.\n\nIMPORTANT NOTES:\nThe application deadline is January 4, 2027, at 12:00 noon Japan Standard Time. The internship runs from June 14 to July 23, 2027. Applicants must meet the pre-final-year requirement when applying. This is a partially funded programme, so participants should arrange sufficient funds for expenses not covered by NIG. Always review the official application guidelines for the latest instructions before submitting an application.",
+  "applicationProcess": "Step 1: Open the official application portal: https://nigintern.nig.ac.jp/ and register.\nStep 2: Check your email for your application login details.\nStep 3: Complete the online application form.\nStep 4: Upload your motivation statement, CV and academic transcript.\nStep 5: Arrange for two academic referees to submit their recommendation letters online.\nStep 6: Review all information and submit your complete application before January 4, 2027, at 12:00 noon JST. Email applications are not accepted.",
+  "importantNotes": "This programme is partially funded, not fully funded. Eligible international airfare support is limited to JPY 200,000. Participants must pay accommodation, meals, local transportation, airport transfers and personal expenses. Accommodation at the NIG Guest House is approximately JPY 70,000 for 39 nights. PhD students are not eligible. Applicants must satisfy the pre-final-year requirement when applying. Check the official guidelines for complete eligibility and funding conditions.",
+  "officialWebsite": "https://www.nig.ac.jp/en/students/nig-intern/",
+  "applicationLink": "https://nigintern.nig.ac.jp/",
+  "image": "https://images.pexels.com/photos/2280571/pexels-photo-2280571.jpeg",
+  "featured": false,
   "dateAdded": "2026-12-20",
   "lastVerified": "2026-12-20",
-  "image": "https://images.pexels.com/photos/2280571/pexels-photo-2280571.jpeg",
-  "description": "Students interested in exploring genetics and modern biological research can apply for the NIG-INTERN 2027 summer research programme in Japan. Organized by the National Institute of Genetics (NIG) and the Genetics Program at SOKENDAI, this six-week placement provides undergraduate and postgraduate students with an opportunity to experience research in a professional scientific environment.\n\nThe programme takes place at the National Institute of Genetics in Mishima, Shizuoka, Japan. Selected participants are assigned to a host laboratory where they work on an independent research project under the guidance of an experienced investigator. The experience is designed to introduce students to scientific investigation, laboratory research, and the communication of research findings.\n\nAlongside their individual projects, interns can participate in scientific communication training, laboratory visits, graduate-level lectures, journal clubs, and research seminars. These activities allow participants to interact with researchers and learn about different approaches to studying biological systems.\n\nAt the conclusion of the internship, participants present their research experience and findings at the NIG-INTERN Reports Symposium. Students who successfully complete the programme receive an official certificate from NIG.\n\nThe internship welcomes applicants of all nationalities, provided they are living outside Japan and meet the programme's academic-year requirements. Applicants must be in the prefinal year of their undergraduate or master's studies when submitting their application. Students currently enrolled in PhD programmes are not eligible.\n\nNIG provides financial assistance towards international round-trip airfare, up to an actual expense limit of JPY 200,000, and covers travel insurance. However, this is a partially funded research opportunity rather than a fully funded internship. Participants must arrange payment for accommodation, domestic transportation, daily living expenses, and any airfare costs above the institute's support limit.\n\nThe 2027 research placement runs from June 14 to July 23. Applications are submitted through the official NIG online application system, and the deadline is January 4, 2027, at noon Japan Standard Time. Students should review the official programme requirements and prepare their academic documents and recommendation letters before registering.",
-  "researchAreas": [
-    "Genetics and Genomics",
-    "Bioinformatics and Genetic Informatics",
-    "Evolutionary Biology",
-    "Molecular Biology",
-    "Cell Biology",
-    "Developmental Biology",
-    "Neurobiology",
-    "Plant Genetics and Biology",
-    "Genome Biology",
-    "Ecological Genetics",
-    "Population Genetics",
-    "Chromosome Biology",
-    "Theoretical Ecology and Evolution"
-  ],
-  "benefits": {
-    "fundingType": "Partially Funded",
-    "coveredByOrganization": [
-      "Round-trip international airfare between the participant's place of residence (location of their university) and Japan, based on actual expenses up to JPY 200,000.",
-      "Travel insurance for the internship period.",
-      "Supervised independent research with an NIG host investigator.",
-      "Scientific research and communication training.",
-      "Opportunities to visit research laboratories and interact with principal investigators.",
-      "Participation in selected graduate programme lectures, journal clubs, and scientific seminars.",
-      "Opportunity to present research experience at the NIG-INTERN Reports Symposium.",
-      "Certificate of completion for participants who successfully complete the programme."
-    ],
-    "expensesPaidByParticipants": [
-      "Accommodation at the NIG Guest House, approximately JPY 70,000 for 39 nights per person.",
-      "Domestic transportation expenses in Japan.",
-      "Food, daily living, and miscellaneous personal expenses.",
-      "Any international airfare amount exceeding the JPY 200,000 support limit."
-    ],
-    "stipend": "No stipend is specified in the official 2027 programme information."
-  },
-  "eligibility": [
-    "Applicants of all nationalities are welcome to apply.",
-    "Applicants must be living outside Japan at the time of application.",
-    "Candidates must have a strong interest in life sciences, genetics, or related research areas.",
-    "Applicants must be in the prefinal year of their current academic programme when applying.",
-    "For a four-year bachelor's degree, applicants should be in their third year.",
-    "For a three-year bachelor's degree, applicants should be in their second year.",
-    "For a five-year academic programme, applicants should be in their fourth year.",
-    "For a two-year master's programme, applicants should be in their first year.",
-    "For a six-year academic programme, applicants should be in their fifth year.",
-    "Students who are in the prefinal year only during the internship period, but not when applying, are not eligible.",
-    "Students currently enrolled in a PhD programme are not eligible.",
-    "Applicants must be able to participate throughout the entire designated internship period.",
-    "Candidates must agree to comply with NIG's research, confidentiality, accommodation, and participation requirements."
-  ],
-  "requiredDocuments": [
-    {
-      "document": "Letter of Motivation / Self Advertisement",
-      "requirements": "Written in English and limited to 500 words."
-    },
-    {
-      "document": "Curriculum Vitae (CV)",
-      "requirements": "Must be prepared in English and include educational records starting from high school. Applicants must clearly state their current academic year."
-    },
-    {
-      "document": "Latest Academic Transcript",
-      "requirements": "A scanned copy of the latest available undergraduate or postgraduate academic transcript. Documents in languages other than English must include an English or Japanese translation."
-    },
-    {
-      "document": "Two Recommendation Letters",
-      "requirements": "Two teachers must submit their recommendations through the official online recommender system. Applicants must provide their recommenders' names and email addresses during registration."
-    }
-  ],
-  "applicationProcess": "1. Visit the official National Institute of Genetics summer internship webpage and carefully review the NIG-INTERN 2027 application guidelines.\n\n2. Check your academic eligibility, particularly the requirement to be in the prefinal year of your degree at the time of application.\n\n3. Identify your research interests and review the available NIG host laboratories to select a suitable research area.\n\n4. Contact two university teachers who can provide academic recommendations. Obtain their agreement before entering their contact details into the application system.\n\n5. Prepare your application materials, including a motivation statement of no more than 500 English words, an English CV, and your latest academic transcript.\n\n6. Open the official NIG-INTERN online registration system and create your applicant account. Use an institutional university email address where possible.\n\n7. Enter your personal and academic information, research interests, preferred host laboratory, and the contact details of both recommenders.\n\n8. After registration, use the password sent to your email to access the application system and upload the required documents.\n\n9. Ensure that both recommendation letters are submitted directly by your teachers through the recommender portal. Recommendations sent by ordinary email or postal mail are not accepted.\n\n10. Complete and submit your application before January 4, 2027, at 12:00 noon Japan Standard Time. Only completed applications received before the deadline will be considered.\n\n11. Check the official NIG website for selection announcements expected by late February 2027. Successful applicants will receive further instructions regarding travel arrangements and participation.\n\n12. Selected participants should be prepared to provide a copy of a valid passport by early March 2027 for travel arrangements.",
-  "selectionProcess": "NIG evaluates applications through a competitive selection process. Applications are reviewed according to academic background, research interests, motivation, and suitability for the programme. During screening, prospective host laboratory principal investigators may contact applicants. Selected applicants are expected to be announced by the end of February 2027. NIG reported that six highly qualified students were selected from more than 300 applications for the 2026 programme, although the number of successful candidates may change each year.",
-  "importantNotes": [
-    "This is a partially funded internship, not a fully funded programme. Participants must budget for accommodation, domestic travel, food, and personal expenses.",
-    "The airfare contribution is limited to actual round-trip expenses of up to JPY 200,000.",
-    "NIG provides travel insurance, but the official programme page does not describe a general monthly stipend.",
-    "Applicants must be in their prefinal academic year at the time of application, not merely by the time the internship begins.",
-    "Students enrolled in PhD programmes are not eligible for this internship.",
-    "Applicants from any nationality can apply, but they must reside outside Japan when applying.",
-    "The internship period is fixed from June 14 to July 23, 2027. Requests for shorter or longer participation periods will not be considered.",
-    "The entire application, including both recommendation letters, must be submitted through the official online system.",
-    "Applicants are encouraged to use an institutional email address because free email services may not reliably receive programme correspondence.",
-    "The NIG office is scheduled to close for the New Year holiday from December 29, 2026, to January 3, 2027.",
-    "Successful interns must participate full-time and comply with NIG research confidentiality and programme regulations.",
-    "Participants must deliver an oral research presentation and submit the required final essay and questionnaire.",
-    "Always check the official NIG website for the latest application instructions and any updates."
-  ],
-  "officialWebsite": "https://www.nig.ac.jp/en/students/nig-intern/",
-  "applicationGuidelines": "https://www.nig.ac.jp/en/students/application-guideline/",
-  "applicationLink": "https://nigintern.nig.ac.jp/",
-  "researchLaboratories": "https://www.nig.ac.jp/en/research/",
-  "contactEmail": "nig-intern@nig.ac.jp",
   "seo": {
-    "metaTitle": "NIG Summer Internship 2027 in Japan | Apply by Jan 4",
-    "metaDescription": "Apply for NIG Summer Internship 2027 in Japan. Explore eligibility, research areas, airfare support, accommodation costs, required documents and the January 4 deadline.",
+    "metaTitle": "NIG Summer Internship 2027 in Japan | Eligibility & Application",
+    "metaDescription": "Discover the NIG Summer Internship 2027 in Japan. Check eligibility, research fields, airfare support up to JPY 200,000, required documents and the January 4 deadline.",
     "focusKeyword": "NIG Summer Internship 2027",
-    "secondaryKeywords": [
-      "NIG-INTERN 2027",
-      "Japan summer research internship 2027",
-      "National Institute of Genetics internship",
-      "research internships in Japan for international students",
-      "genetics internship in Japan",
-      "life sciences internship 2027",
-      "Japan undergraduate research internship",
-      "Japan master's research internship",
-      "partially funded internship in Japan",
-      "summer internship for international students"
-    ],
-    "metaKeywords": "NIG Summer Internship 2027, NIG-INTERN 2027, Japan research internship, National Institute of Genetics, genetics internship, life sciences internship, international summer internship",
-    "canonicalUrl": "https://YOUR-DOMAIN.com/opportunities/nig-summer-research-internship-japan-2027",
+    "secondaryKeywords": "NIG Internship Japan 2027, National Institute of Genetics Internship, Japan Research Internship, Life Sciences Internship 2027, Genetics Research Internship, International Internship in Japan",
+    "metaKeywords": "NIG Summer Internship 2027, NIG Japan internship, Japan research internship, National Institute of Genetics, genetics internship, life sciences internship",
+    "canonicalUrl": "https://YOUR-DOMAIN.com/opportunity/nig-summer-internship-2027",
     "robots": "index, follow",
-    "ogTitle": "NIG-INTERN 2027: Research Internship in Japan",
-    "ogDescription": "Explore the NIG summer research internship in Japan for international bachelor's and master's students. Check eligibility, financial support and application instructions.",
+    "ogTitle": "NIG Summer Internship 2027 in Japan",
+    "ogDescription": "Explore this Japanese research internship for eligible international students, including financial support, eligibility and application requirements.",
     "ogType": "article",
     "ogImage": "https://images.pexels.com/photos/2280571/pexels-photo-2280571.jpeg",
     "twitterCard": "summary_large_image",
     "twitterTitle": "NIG Summer Internship 2027 in Japan",
-    "twitterDescription": "Discover the 2027 NIG research internship in Japan, including eligibility requirements, research opportunities, airfare support and application deadline.",
+    "twitterDescription": "Learn about the NIG research internship, eligibility, financial support and how to apply.",
     "twitterImage": "https://images.pexels.com/photos/2280571/pexels-photo-2280571.jpeg"
   }
 }

@@ -6,8 +6,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const menuToggle = document.getElementById('menuToggle');
   const mainNav = document.getElementById('mainNav');
+
   if (menuToggle && mainNav) {
-    menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    menuToggle.addEventListener('click', () => {
+      mainNav.classList.toggle('open');
+    });
   }
 
   const ok = await Data.load();
@@ -16,7 +19,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   const params = new URLSearchParams(window.location.search);
   const id = params.get('id');
 
-  const op = Data.opportunities.find(o => String(o.id) === String(id));
+  const op = Data.opportunities.find(
+    o => String(o.id) === String(id)
+  );
 
   if (!op) {
     document.getElementById('detailNotFound').style.display = 'block';
@@ -26,25 +31,33 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   renderDetail(op);
   renderRelated(op);
+  buildSidebarNav();
   initScrollSpy();
 });
 
+
+// ===== MAIN DETAIL RENDERER =====
+
 function renderDetail(op) {
   document.title = `${op.title} — OpportunitiesOrbit`;
+
   document.getElementById('detailContent').style.display = 'grid';
 
   const catObj = Data.categories.find(c => c.slug === op.category);
-  const catName = catObj ? catObj.name : (op.category || 'Opportunities');
+  const catName = catObj
+    ? catObj.name
+    : (op.category || 'Opportunities');
 
-  // Breadcrumb & Badges
+  // Breadcrumbs and badges
   const crumbCat = document.getElementById('crumbCat');
   crumbCat.textContent = catName;
-  crumbCat.href = `category.html?type=${op.category || 'scholarships'}`;
-  document.getElementById('crumbTitle').textContent = op.title;
+  crumbCat.href = `category.html?type=${encodeURIComponent(op.category || 'scholarships')}`;
 
+  document.getElementById('crumbTitle').textContent = op.title;
   document.getElementById('detailCatBadge').textContent = catName;
 
   const fundingBadge = document.getElementById('detailFundingBadge');
+
   if (op.funding === 'fully-funded') {
     fundingBadge.textContent = 'Fully Funded';
     fundingBadge.className = 'pro-badge pro-badge-funded';
@@ -53,10 +66,13 @@ function renderDetail(op) {
     fundingBadge.className = 'pro-badge pro-badge-neutral';
   }
 
-  // Title & Meta
+  // Title and organization
   document.getElementById('detailTitle').textContent = op.title;
-  document.getElementById('detailOrg').textContent = op.organization || 'Official Host';
+  document.getElementById('detailOrg').textContent =
+    op.organization || 'Official Host';
+
   const orgLink = document.getElementById('detailOrgLink');
+
   const cleanOfficialUrl = (op.officialWebsite || '').trim();
   const cleanApplyUrl = (op.applicationLink || '').trim();
 
@@ -67,70 +83,128 @@ function renderDetail(op) {
       orgLink.removeAttribute('href');
     }
   }
-  document.getElementById('detailDate').textContent = formatDate(op.dateAdded);
 
-  // Cover Image Banner
+  document.getElementById('detailDate').textContent =
+    formatDate(op.dateAdded);
+
+  // Cover image
   const bannerEl = document.getElementById('detailBanner');
+
   if (bannerEl) {
-    bannerEl.innerHTML = op.image
-      ? `<div class="oc-hero-banner">
-           <img src="${op.image}" alt="${op.title}" onerror="this.parentElement.style.display='none'">
-         </div>`
-      : '';
+    bannerEl.innerHTML = '';
+
+    if (op.image) {
+      const banner = document.createElement('div');
+      banner.className = 'oc-hero-banner';
+
+      const img = document.createElement('img');
+      img.src = op.image;
+      img.alt = op.title || 'Opportunity image';
+
+      img.onerror = function () {
+        banner.innerHTML = `
+          <div class="pro-card-thumb-fallback">
+            <span>OpportunitiesOrbit</span>
+          </div>
+        `;
+      };
+
+      banner.appendChild(img);
+      bannerEl.appendChild(banner);
+    }
   }
 
-  // Right Rail Summary
-  const locationText = op.city && op.country && !op.country.includes(op.city)
-    ? `${op.city}, ${op.country}`
-    : (op.country || 'Multiple');
+  // Right-side summary
+  const locationText =
+    op.city && op.country && !op.country.includes(op.city)
+      ? `${op.city}, ${op.country}`
+      : (op.country || 'Multiple');
+
   document.getElementById('hlCountry').textContent = locationText;
-  document.getElementById('hlLevel').textContent = op.studyLevel || 'Any Level';
-  document.getElementById('hlField').textContent = op.field || 'All Fields';
-  document.getElementById('hlDuration').textContent = op.duration || 'Varies';
+  document.getElementById('hlLevel').textContent =
+    op.studyLevel || 'Any Level';
+  document.getElementById('hlField').textContent =
+    op.field || 'All Fields';
+  document.getElementById('hlDuration').textContent =
+    op.duration || 'Varies';
 
   const formattedDeadline = formatDate(op.deadline);
-  document.getElementById('hlDeadline').textContent = formattedDeadline;
-  document.getElementById('ctaDeadline').textContent = formattedDeadline;
+
+  document.getElementById('hlDeadline').textContent =
+    formattedDeadline;
+
+  document.getElementById('ctaDeadline').textContent =
+    formattedDeadline;
 
   const deadlineHeading = document.getElementById('deadlineHeading');
+
   if (deadlineHeading) {
-    deadlineHeading.textContent = `${op.title} Application Deadline:`;
+    deadlineHeading.textContent =
+      `${op.title} Application Deadline:`;
   }
 
-  // Editorial Body (supports [Label](https://url) inline links)
+  // Program description
   const descEl = document.getElementById('detailDesc');
-  descEl.innerHTML = renderInlineLinks(
-    op.description || 'Details available on the official portal.',
-    op
-  );
 
-  const benefitsIntro = document.getElementById('detailBenefitsIntro');
-  if (benefitsIntro) {
-    benefitsIntro.textContent = `Selected recipients of the ${op.title} receive financial support covering the following areas:`;
+  if (descEl) {
+    descEl.innerHTML = renderFormattedContent(
+      op.description || 'Details available on the official portal.',
+      op
+    );
   }
 
+  // Benefits introduction
+  const benefitsIntro = document.getElementById('detailBenefitsIntro');
+
+  if (benefitsIntro) {
+    benefitsIntro.textContent =
+      `Selected recipients of the ${op.title} receive financial support covering the following areas:`;
+  }
+
+  // Benefits list
   const benefitsEl = document.getElementById('detailBenefitsList');
-  const benefitItems = splitItems(op.benefits, 'See official website for full financial coverage.');
-  benefitsEl.innerHTML = benefitItems
-    .map(item => `<li>${renderInlineLinks(capitalizeFirst(item), op)}</li>`)
-    .join('');
 
+  if (benefitsEl) {
+    const benefitItems = splitItems(
+      op.benefits,
+      'See official website for full financial coverage.'
+    );
+
+    benefitsEl.innerHTML = benefitItems
+      .map(item => `<li>${renderInlineLinks(capitalizeFirst(item), op)}</li>`)
+      .join('');
+  }
+
+  // Eligibility list
   const eligEl = document.getElementById('detailEligibilityList');
-  const eligItems = splitItems(op.eligibility, 'Check official eligibility guidelines.');
-  eligEl.innerHTML = eligItems
-    .map(item => `<li>${renderInlineLinks(capitalizeFirst(item), op)}</li>`)
-    .join('');
 
+  if (eligEl) {
+    const eligibilityItems = splitItems(
+      op.eligibility,
+      'Check official eligibility guidelines.'
+    );
+
+    eligEl.innerHTML = eligibilityItems
+      .map(item => `<li>${renderInlineLinks(capitalizeFirst(item), op)}</li>`)
+      .join('');
+  }
+
+  // Application procedure
   const processEl = document.getElementById('detailProcess');
-  processEl.innerHTML = renderInlineLinks(
-    op.applicationProcess || 'Submit your application online via the official portal.',
-    op
-  );
 
-  // Action Buttons (auto-hide if URLs are missing)
+  if (processEl) {
+    processEl.innerHTML = renderFormattedContent(
+      op.applicationProcess ||
+      'Submit your application online via the official portal.',
+      op
+    );
+  }
+
+  // Apply and official buttons
   const officialBtn = document.getElementById('btnOfficial');
   const applyBtn = document.getElementById('btnApply');
   const sideApplyBtn = document.getElementById('sideBtnApply');
+
   const resolvedApplyUrl = cleanApplyUrl || cleanOfficialUrl;
 
   if (officialBtn) {
@@ -147,6 +221,7 @@ function renderDetail(op) {
       applyBtn.href = resolvedApplyUrl;
       applyBtn.style.display = '';
     }
+
     if (sideApplyBtn) {
       sideApplyBtn.href = resolvedApplyUrl;
       sideApplyBtn.style.display = '';
@@ -156,92 +231,180 @@ function renderDetail(op) {
     if (sideApplyBtn) sideApplyBtn.style.display = 'none';
   }
 
-  // Social Share Buttons
+  // Social sharing
   const pageUrl = encodeURIComponent(window.location.href);
-  const shareText = encodeURIComponent(`${op.title} — Apply before ${formattedDeadline}`);
+
+  const shareText = encodeURIComponent(
+    `${op.title} — Apply before ${formattedDeadline}`
+  );
 
   const shareFb = document.getElementById('shareFb');
   const shareTw = document.getElementById('shareTw');
   const shareLi = document.getElementById('shareLi');
   const shareWa = document.getElementById('shareWa');
 
-  if (shareFb) shareFb.href = `https://www.facebook.com/sharer/sharer.php?u=${pageUrl}`;
-  if (shareTw) shareTw.href = `https://twitter.com/intent/tweet?url=${pageUrl}&text=${shareText}`;
-  if (shareLi) shareLi.href = `https://www.linkedin.com/sharing/share-offsite/?url=${pageUrl}`;
-  if (shareWa) shareWa.href = `https://api.whatsapp.com/send?text=${shareText}%20${pageUrl}`;
+  if (shareFb) {
+    shareFb.href =
+      `https://www.facebook.com/sharer/sharer.php?u=${pageUrl}`;
+  }
 
-  // Copy Page Link Button
+  if (shareTw) {
+    shareTw.href =
+      `https://twitter.com/intent/tweet?url=${pageUrl}&text=${shareText}`;
+  }
+
+  if (shareLi) {
+    shareLi.href =
+      `https://www.linkedin.com/sharing/share-offsite/?url=${pageUrl}`;
+  }
+
+  if (shareWa) {
+    shareWa.href =
+      `https://api.whatsapp.com/send?text=${shareText}%20${pageUrl}`;
+  }
+
+  // Copy page link
   const copyBtn = document.getElementById('copyLinkBtn');
+
   if (copyBtn) {
-    copyBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText(window.location.href);
+    copyBtn.addEventListener('click', async () => {
       const label = document.getElementById('copyLinkText');
-      if (label) {
-        label.textContent = 'Link Copied';
-        setTimeout(() => { label.textContent = 'Copy Page Link'; }, 2200);
+
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+
+        if (label) {
+          label.textContent = 'Link Copied';
+
+          setTimeout(() => {
+            label.textContent = 'Copy Page Link';
+          }, 2200);
+        }
+      } catch (error) {
+        console.error('Unable to copy page link:', error);
       }
     });
   }
 
+  // SEO metadata
+  updateSEO(op);
+
   if (window.lucide) lucide.createIcons();
 }
 
-// Automatically highlights the active left-rail section as the user scrolls
-function initScrollSpy() {
-  const navLinks = Array.from(document.querySelectorAll('#railNav a'));
-  if (!navLinks.length) return;
 
-  const sections = navLinks
-    .map(link => {
-      const id = link.getAttribute('href')?.replace('#', '');
-      const el = id ? document.getElementById(id) : null;
-      return el ? { link, el } : null;
-    })
-    .filter(Boolean);
+// ===== FORMATTED CONTENT RENDERER =====
 
-  if (!sections.length) return;
+function renderFormattedContent(raw, op) {
+  if (!raw) return '';
 
-  function setActive(activeLink) {
-    navLinks.forEach(l => l.classList.remove('active'));
-    if (activeLink) activeLink.classList.add('active');
+  const lines = String(raw)
+    .replace(/\r\n/g, '\n')
+    .replace(/\r/g, '\n')
+    .split('\n');
+
+  let html = '';
+  let paragraph = [];
+
+  function flushParagraph() {
+    if (paragraph.length) {
+      html += `<p>${renderInlineLinks(paragraph.join(' '), op)}</p>`;
+      paragraph = [];
+    }
   }
 
-  function updateOnScroll() {
-    const triggerOffset = 150;
-    let current = sections[0].link;
+  lines.forEach(line => {
+    const trimmed = line.trim();
 
-    for (const item of sections) {
-      const rect = item.el.getBoundingClientRect();
-      if (rect.top <= triggerOffset) {
-        current = item.link;
+    if (!trimmed) {
+      flushParagraph();
+      return;
+    }
+
+    // Automatically recognize ANY ALL-CAPS heading ending with ":" (e.g., SELECTION PROCESS:, IMPORTANT NOTES:, etc.)
+    const headingMatch = trimmed.match(/^([A-Z][A-Z0-9\s&/\-]{2,60})\s*:\s*(.*)$/);
+
+    if (headingMatch) {
+      flushParagraph();
+
+      const formattedTitle = formatHeadingTitle(headingMatch[1]);
+      // Render as <h2> so it matches "Financial Coverage & Benefits" style exactly
+      html += `<h2 style="margin-top: 28px;">${escapeHTML(formattedTitle)}</h2>`;
+
+      if (headingMatch[2]) {
+        html += `<p>${renderInlineLinks(headingMatch[2], op)}</p>`;
       }
+
+      return;
     }
 
-    // If scrolled to the very bottom of the page, activate the last item
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
-      current = sections[sections.length - 1].link;
+    // Recognize bullet points
+    if (/^[-•*]\s+/.test(trimmed)) {
+      flushParagraph();
+
+      const item = trimmed.replace(/^[-•*]\s+/, '');
+
+      html += `<ul class="ibm-list"><li>${renderInlineLinks(item, op)}</li></ul>`;
+
+      return;
     }
 
-    setActive(current);
-  }
+    // Recognize numbered steps (bold only the label, normal weight for text)
+    const stepMatch = trimmed.match(
+      /^((?:Step\s*)?\d+[.)\-:]?)\s*(.+)$/i
+    );
 
-  navLinks.forEach(link => {
-    link.addEventListener('click', () => setActive(link));
+    if (stepMatch) {
+      flushParagraph();
+
+      html += `<p><strong>${escapeHTML(stepMatch[1])}</strong> ${renderInlineLinks(stepMatch[2], op)}</p>`;
+
+      return;
+    }
+
+    paragraph.push(trimmed);
   });
 
-  window.addEventListener('scroll', updateOnScroll, { passive: true });
-  updateOnScroll();
+  flushParagraph();
+
+  return html;
 }
+
+
+// Convert "SELECTION PROCESS" -> "Selection Process"
+function formatHeadingTitle(str) {
+  const minorWords = new Set(['and', 'of', 'the', 'in', 'to', 'for', 'on', 'at', 'by', 'with']);
+  return String(str)
+    .trim()
+    .toLowerCase()
+    .split(/\s+/)
+    .map((word, idx) =>
+      idx > 0 && minorWords.has(word)
+        ? word
+        : word.charAt(0).toUpperCase() + word.slice(1)
+    )
+    .join(' ');
+}
+
+
+// ===== INLINE LINKS =====
 
 function renderInlineLinks(text, op) {
   let html = escapeHTML(text);
 
+  // Markdown links: [Official Website](https://example.com)
   html = html.replace(
     /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
     '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
   );
 
-  const portalUrl = (op.applicationLink || op.officialWebsite || '').trim();
+  // Automatically link official portal references
+  const portalUrl = (
+    op.applicationLink ||
+    op.officialWebsite ||
+    ''
+  ).trim();
+
   if (portalUrl && !html.includes('<a ')) {
     html = html.replace(
       /\b(official portal|official website|application portal)\b/gi,
@@ -252,78 +415,287 @@ function renderInlineLinks(text, op) {
   return html;
 }
 
+
+// ===== SPLIT BENEFITS AND ELIGIBILITY =====
+
 function splitItems(raw, fallback) {
   if (!raw) return [fallback];
+
   const parts = String(raw)
-    .split(/,(?![^(]*\))|\n|;/)
-    .map(s => s.trim())
+    .split(/\||;|\r?\n/)
+    .map(item => item.trim())
     .filter(Boolean);
+
   return parts.length ? parts : [fallback];
 }
 
-function capitalizeFirst(str) {
-  if (!str) return '';
-  return str.charAt(0).toUpperCase() + str.slice(1);
+
+// ===== SEO METADATA =====
+
+function updateSEO(op) {
+  const seo = op.seo || {};
+
+  const title = seo.title || `${op.title} — OpportunitiesOrbit`;
+
+  const description =
+    seo.description ||
+    `Explore the ${op.title}, including eligibility, benefits, application details and deadlines.`;
+
+  document.title = title;
+
+  setMetaTag('name', 'description', description);
+  setMetaTag('property', 'og:title', title);
+  setMetaTag('property', 'og:description', description);
+  setMetaTag('property', 'og:type', 'article');
+  setMetaTag('name', 'twitter:card', 'summary_large_image');
+  setMetaTag('name', 'twitter:title', title);
+  setMetaTag('name', 'twitter:description', description);
+
+  if (op.image) {
+    setMetaTag('property', 'og:image', op.image);
+    setMetaTag('name', 'twitter:image', op.image);
+  }
+
+  if (seo.canonical) {
+    let canonical = document.querySelector('link[rel="canonical"]');
+
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+
+    canonical.href = seo.canonical;
+  }
 }
+
+
+function setMetaTag(attribute, key, content) {
+  let element = document.querySelector(
+    `meta[${attribute}="${key}"]`
+  );
+
+  if (!element) {
+    element = document.createElement('meta');
+    element.setAttribute(attribute, key);
+    document.head.appendChild(element);
+  }
+
+  element.content = content;
+}
+
+
+// ===== AUTO-BUILD LEFT SIDEBAR FROM ALL HEADINGS =====
+
+function buildSidebarNav() {
+  const railNav = document.getElementById('railNav');
+  const body = document.querySelector('.ibm-body');
+  if (!railNav || !body) return;
+
+  const headings = Array.from(body.querySelectorAll('h2, h3'));
+  if (!headings.length) return;
+
+  railNav.innerHTML = headings.map((heading, idx) => {
+    const parentSection = heading.closest('section');
+    // Only reuse parent section id for the section's direct first H2
+    let targetId = heading.id || (
+      heading.tagName === 'H2' &&
+      parentSection?.id &&
+      parentSection.querySelector('h2') === heading
+        ? parentSection.id
+        : ''
+    );
+
+    if (!targetId) {
+      targetId = 'sec-auto-' + idx;
+      heading.id = targetId;
+    }
+
+    let label = heading.textContent.trim();
+    if (label === label.toUpperCase() && label.length > 3) {
+      label = formatHeadingTitle(label);
+    }
+
+    return `<a href="#${targetId}"${idx === 0 ? ' class="active"' : ''}><span>&#9656;</span> ${escapeHTML(label)}</a>`;
+  }).join('');
+}
+
+
+// ===== SCROLL SPY =====
+
+function initScrollSpy() {
+  const navLinks = Array.from(
+    document.querySelectorAll('#railNav a')
+  );
+
+  if (!navLinks.length) return;
+
+  const sections = navLinks
+    .map(link => {
+      const id = link.getAttribute('href')?.replace('#', '');
+      const el = id ? document.getElementById(id) : null;
+
+      return el ? { link, el } : null;
+    })
+    .filter(Boolean);
+
+  if (!sections.length) return;
+
+  function setActive(activeLink) {
+    navLinks.forEach(link => link.classList.remove('active'));
+
+    if (activeLink) {
+      activeLink.classList.add('active');
+    }
+  }
+
+  function updateOnScroll() {
+    const triggerOffset = 150;
+    let current = sections[0].link;
+
+    for (const item of sections) {
+      const rect = item.el.getBoundingClientRect();
+
+      if (rect.top <= triggerOffset) {
+        current = item.link;
+      }
+    }
+
+    if (
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 40
+    ) {
+      current = sections[sections.length - 1].link;
+    }
+
+    setActive(current);
+  }
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => setActive(link));
+  });
+
+  window.addEventListener('scroll', updateOnScroll, {
+    passive: true
+  });
+
+  updateOnScroll();
+}
+
+
+// ===== RELATED OPPORTUNITIES =====
 
 function renderRelated(currentOp) {
   const related = Data.opportunities
-    .filter(o => o.category === currentOp.category && String(o.id) !== String(currentOp.id))
+    .filter(op =>
+      op.category === currentOp.category &&
+      String(op.id) !== String(currentOp.id)
+    )
     .slice(0, 3);
 
-  if (related.length === 0) return;
+  if (!related.length) return;
 
   const section = document.getElementById('relatedSection');
-  section.style.display = 'block';
+
+  if (section) {
+    section.style.display = 'block';
+  }
 
   const viewAll = document.getElementById('relatedViewAll');
-  if (viewAll) viewAll.href = `category.html?type=${currentOp.category}`;
 
-  document.getElementById('relatedGrid').innerHTML = related.map(cardHTML).join('');
+  if (viewAll) {
+    viewAll.href =
+      `category.html?type=${encodeURIComponent(currentOp.category)}`;
+  }
+
+  const grid = document.getElementById('relatedGrid');
+
+  if (grid) {
+    grid.innerHTML = related.map(cardHTML).join('');
+  }
+
   if (window.lucide) lucide.createIcons();
 }
 
+
 function cardHTML(op) {
   const imageHTML = op.image
-    ? `<img src="${op.image}" alt="${op.title}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">`
+    ? `<img src="${escapeHTML(op.image)}"
+        alt="${escapeHTML(op.title)}"
+        loading="lazy"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">`
     : '';
 
   const fallbackDisplay = op.image ? 'none' : 'flex';
 
   return `
     <article class="pro-card">
-      <a href="opportunity.html?id=${op.id}" class="pro-card-thumb">
+      <a href="opportunity.html?id=${encodeURIComponent(op.id)}"
+         class="pro-card-thumb">
+
         ${imageHTML}
-        <div class="pro-card-thumb-fallback" style="display:${fallbackDisplay};">
+
+        <div class="pro-card-thumb-fallback"
+             style="display:${fallbackDisplay};">
           <span>OpportunitiesOrbit</span>
         </div>
       </a>
+
       <div class="pro-card-body">
         <h3 class="pro-card-title">
-          <a href="opportunity.html?id=${op.id}">${op.title}</a>
+          <a href="opportunity.html?id=${encodeURIComponent(op.id)}">
+            ${escapeHTML(op.title)}
+          </a>
         </h3>
       </div>
     </article>
   `;
 }
 
+
+// ===== HELPER FUNCTIONS =====
+
+function capitalizeFirst(str) {
+  if (!str) return '';
+
+  return str.charAt(0).toUpperCase() + str.slice(1);
+}
+
+
 function formatDate(str) {
   if (!str) return 'Open';
-  const d = new Date(str);
-  if (isNaN(d)) return str;
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+  const date = new Date(str);
+
+  if (isNaN(date)) return str;
+
+  return date.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric'
+  });
 }
+
 
 function formatFundingLabel(val) {
   if (!val) return 'Funded';
-  return val.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+
+  return val
+    .split('-')
+    .map(word =>
+      word.charAt(0).toUpperCase() + word.slice(1)
+    )
+    .join(' ');
 }
+
 
 function escapeHTML(str) {
   if (str == null) return '';
+
   return String(str)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
 }
