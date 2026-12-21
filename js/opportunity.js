@@ -17,7 +17,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (!ok) return;
 
   const params = new URLSearchParams(window.location.search);
-  const id = params.get('id');
+
+  const id =
+    window.OPPORTUNITY_PAGE_ID ||
+    params.get('id');
 
   const op = Data.opportunities.find(
     o => String(o.id) === String(id)
@@ -35,7 +38,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   initScrollSpy();
 });
 
-
+function getOpportunityUrl(id) {
+  return `${window.location.origin}/opportunity/${encodeURIComponent(id)}/`;
+}
 // ===== MAIN DETAIL RENDERER =====
 
 function renderDetail(op) {
@@ -451,6 +456,15 @@ function splitItems(raw, fallback) {
 
 function updateSEO(op) {
   const seo = op.seo || {};
+	const canonicalUrl = getOpportunityUrl(op.id);
+	let canonical = document.querySelector('link[rel="canonical"]');
+	if (!canonical) {
+		canonical = document.createElement('link');
+		canonical.rel = 'canonical';
+		document.head.appendChild(canonical);
+	}
+	canonical.href = canonicalUrl;
+ 
 
   const title = seo.title || `${op.title} — OpportunitiesOrbit`;
 
@@ -647,7 +661,7 @@ function cardHTML(op) {
 
   return `
     <article class="pro-card">
-      <a href="opportunity.html?id=${encodeURIComponent(op.id)}"
+      <a href="${getOpportunityUrl(op.id)}"
          class="pro-card-thumb">
 
         ${imageHTML}
@@ -660,7 +674,7 @@ function cardHTML(op) {
 
       <div class="pro-card-body">
         <h3 class="pro-card-title">
-          <a href="opportunity.html?id=${encodeURIComponent(op.id)}">
+          <a href="${getOpportunityUrl(op.id)}">
             ${escapeHTML(op.title)}
           </a>
         </h3>
