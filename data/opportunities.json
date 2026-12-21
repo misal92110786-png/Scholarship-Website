@@ -85,7 +85,7 @@
 },
 
 {
-  "id": 6,
+  "id": "erasmus-mundus-joint-masters-scholarship-2027-2028",
   "title": "Erasmus Mundus Joint Masters Scholarship 2027-2028",
   "slug": "erasmus-mundus-joint-masters-scholarship",
   "category": "scholarships",
@@ -137,30 +137,8 @@
     "twitterImage": "https://images.pexels.com/photos/267885/pexels-photo-267885.jpeg"
   }
 },
-
-  {
-    "id": 7,
-    "title": "Y Combinator Startup Fellowship",
-    "organization": "Y Combinator",
-    "category": "fellowships",
-    "country": "United States",
-    "city": "San Francisco",
-    "studyLevel": "Any",
-    "field": "Entrepreneurship",
-    "funding": "funded",
-    "deadline": "2026-06-01",
-    "startDate": "2026-07-01",
-    "duration": "3 months",
-    "eligibility": "Founders with early-stage startups",
-    "benefits": "$500K funding, mentorship, network",
-    "description": "Y Combinator is a startup accelerator that has funded over 4,000 startups.",
-    "officialWebsite": "https://www.ycombinator.com",
-    "applicationLink": "https://www.ycombinator.com",
-    "featured": false,
-    "dateAdded": "2025-12-20"
-  },
 {
-  "id": 9,
+  "id": "nig-summer-internship-2027-in-japan",
   "title": "NIG Summer Internship 2027 in Japan",
   "organization": "National Institute of Genetics (NIG)",
   "category": "internships",
