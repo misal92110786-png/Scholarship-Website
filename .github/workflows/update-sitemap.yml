@@ -1,4 +1,5 @@
-name: Update sitemap
+
+name: Update Website Pages and Sitemap
 
 on:
   push:
@@ -6,7 +7,8 @@ on:
       - main
     paths:
       - 'data/*.json'
-      - 'generate-sitemap.mjs'
+      - 'opportunity.html'
+      - 'scripts/*.py'
       - '.github/workflows/update-sitemap.yml'
   workflow_dispatch:
 
@@ -16,28 +18,34 @@ permissions:
 jobs:
   generate:
     runs-on: ubuntu-latest
+
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
         with:
           ref: main
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          node-version: 20
+          python-version: '3.12'
+
+      - name: Generate clean opportunity pages
+        run: python scripts/generate_opportunity_pages.py
 
       - name: Generate sitemap
-        run: node generate-sitemap.mjs
+        run: python scripts/generate_sitemap.py
 
-      - name: Commit updated sitemap
+      - name: Commit generated files
         run: |
-          if git diff --quiet -- sitemap.xml; then
-            echo "Sitemap is already up to date."
+          if git diff --quiet; then
+            echo "No generated changes."
             exit 0
           fi
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sitemap.xml
-          git commit -m "Automatically update sitemap"
+
+          git add opportunity/ sitemap.xml
+          git commit -m "Automatically update opportunity pages and sitemap"
           git push

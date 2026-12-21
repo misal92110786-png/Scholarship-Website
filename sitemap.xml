@@ -37,42 +37,63 @@
     <loc>https://opportunitiesorbit.com/category.html?type=exchange-programs</loc>
   </url>
   <url>
+    <loc>https://opportunitiesorbit.com/category.html?type=competitions</loc>
+  </url>
+  <url>
+    <loc>https://opportunitiesorbit.com/category.html?type=conferences</loc>
+  </url>
+  <url>
     <loc>https://opportunitiesorbit.com/category.html?type=online-courses</loc>
   </url>
   <url>
-    <loc>https://opportunitiesorbit.com/opportunity.html?id=fulbright-foreign-student-program-2026-2027</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://opportunitiesorbit.com/category.html?type=research</loc>
   </url>
   <url>
-    <loc>https://opportunitiesorbit.com/opportunity.html?id=stipendium-hungaricum-scholarship-hungary-2027-2028</loc>
+    <loc>https://opportunitiesorbit.com/category.html?type=jobs</loc>
+  </url>
+  <url>
+    <loc>https://opportunitiesorbit.com/category.html?type=volunteering</loc>
+  </url>
+  <url>
+    <loc>https://opportunitiesorbit.com/category.html?type=grants</loc>
+  </url>
+  <url>
+    <loc>https://opportunitiesorbit.com/category.html?type=awards</loc>
+  </url>
+  <url>
+    <loc>https://opportunitiesorbit.com/opportunity/fulbright-foreign-student-program-2026-2027/</loc>
+    <lastmod>2026-03-01</lastmod>
+  </url>
+  <url>
+    <loc>https://opportunitiesorbit.com/opportunity/stipendium-hungaricum-scholarship-hungary-2027-2028/</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://opportunitiesorbit.com/opportunity.html?id=youth-empowerment-fellowship-turkiye-2027</loc>
+    <loc>https://opportunitiesorbit.com/opportunity/youth-empowerment-fellowship-turkiye-2027/</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://opportunitiesorbit.com/opportunity.html?id=erasmus-mundus-joint-masters-scholarship-2027-2028</loc>
+    <loc>https://opportunitiesorbit.com/opportunity/erasmus-mundus-joint-masters-scholarship-2027-2028/</loc>
     <lastmod>2026-12-19</lastmod>
   </url>
   <url>
-    <loc>https://opportunitiesorbit.com/opportunity.html?id=nig-summer-internship-2027-in-japan</loc>
+    <loc>https://opportunitiesorbit.com/opportunity/nig-summer-internship-2027-in-japan/</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://opportunitiesorbit.com/opportunity.html?id=hec-undergraduate-semester-exchange-programme-allama-iqbal-scholarships-2026-2027</loc>
+    <loc>https://opportunitiesorbit.com/opportunity/hec-undergraduate-semester-exchange-programme-allama-iqbal-scholarships-2026-2027/</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://opportunitiesorbit.com/opportunity.html?id=online-learning-platforms-free-and-paid-courses-certificates</loc>
+    <loc>https://opportunitiesorbit.com/opportunity/online-learning-platforms-free-and-paid-courses-certificates/</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://opportunitiesorbit.com/opportunity.html?id=gijc27-fellowship-netherlands-2027</loc>
+    <loc>https://opportunitiesorbit.com/opportunity/gijc27-fellowship-netherlands-2027/</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://opportunitiesorbit.com/opportunity.html?id=ohchr-minorities-fellowship-programme-switzerland-2027</loc>
+    <loc>https://opportunitiesorbit.com/opportunity/ohchr-minorities-fellowship-programme-switzerland-2027/</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
@@ -109,8 +130,10 @@
   </url>
   <url>
     <loc>https://opportunitiesorbit.com/guide.html?id=1</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://opportunitiesorbit.com/guide.html?id=2</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
 </urlset>
