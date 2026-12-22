@@ -48,7 +48,7 @@ function cardHTML(op) {
   return `
     <article class="card">
       <span class="tag">${op.category || 'General'}</span>
-      <h3><a href="opportunity.html?id=${op.id}">${op.title}</a></h3>
+      <h3><a href="/opportunity/${op.id}/">${op.title}</a></h3>
       <p class="org">${op.organization || ''}</p>
       <div class="meta">
         <span>📍 ${op.country || 'Remote'}</span>

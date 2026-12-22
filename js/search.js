@@ -177,7 +177,7 @@ function cardHTML(op) {
 
   return `
     <article class="pro-card">
-      <a href="opportunity.html?id=${op.id}" class="pro-card-thumb">
+      <a href="/opportunity/${op.id}/" class="pro-card-thumb">
         ${imageHTML}
         <div class="pro-card-thumb-fallback" style="display:${fallbackDisplay};">
           <span>OpportunitiesOrbit</span>
@@ -185,7 +185,7 @@ function cardHTML(op) {
       </a>
       <div class="pro-card-body">
         <h3 class="pro-card-title">
-          <a href="opportunity.html?id=${op.id}">${op.title}</a>
+          <a href="/opportunity/${op.id}/">${op.title}</a>
         </h3>
       </div>
     </article>
