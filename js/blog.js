@@ -130,7 +130,7 @@ function renderBlogGrid() {
 
   grid.innerHTML = list.map(post => {
     const imageHTML = post.image
-      ? `<a href="blog-post.html?id=${post.id}" class="blog-card-thumb">
+      ? `<a href="/blog/${encodeURIComponent(post.slug)}/" class="blog-card-thumb">
            <img src="${escapeHTML(post.image)}" alt="${escapeHTML(post.title)}" loading="lazy" onerror="this.parentElement.style.display='none'">
          </a>`
       : '';
@@ -139,7 +139,7 @@ function renderBlogGrid() {
       <article class="blog-card">
         ${imageHTML}
         <span class="blog-card-tag">${escapeHTML(post.category || 'Scholarship Tips')}</span>
-        <h3><a href="blog-post.html?id=${post.id}">${escapeHTML(post.title)}</a></h3>
+        <h3><a href="/blog/${encodeURIComponent(post.slug)}/">${escapeHTML(post.title)}</a></h3>
         <p class="excerpt">${escapeHTML(post.excerpt || '')}</p>
         <div class="meta">
           <span>${formatDate(post.date)}</span>

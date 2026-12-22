@@ -20,8 +20,16 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   const params = new URLSearchParams(window.location.search);
-  const id = Number(params.get('id'));
-  const post = posts.find(p => Number(p.id) === id);
+
+  let post;
+
+  if (window.BLOG_POST_SLUG) {
+    post = posts.find(p => p.slug === window.BLOG_POST_SLUG);
+  } else {
+    // Keep old blog-post.html?id=... links working.
+    const id = Number(params.get('id'));
+    post = posts.find(p => Number(p.id) === id);
+  }
   const container = document.getElementById('postContainer');
 
   if (!post) {

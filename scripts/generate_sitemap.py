@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.parse import quote
 from datetime import datetime
 import xml.etree.ElementTree as ET
+import re
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
@@ -108,15 +109,21 @@ def main():
             get_lastmod(item)
         )
 
-    # Blog pages: retain existing URL format
+# Blog pages: clean URLs
     for item in blogs:
-        item_id = item.get("id")
+        slug = str(item.get("slug", "")).strip()
 
-        if item_id is not None:
-            add(
-                f"{SITE_URL}/blog-post.html?id={quote(str(item_id), safe='')}",
-                get_lastmod(item)
-            )
+        if not slug:
+            print(f"Skipping blog ID {item.get('id')}: slug is missing.")
+            continue
+
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+            raise ValueError(f"Invalid blog slug: {slug}")
+
+        add(
+            f"{SITE_URL}/blog/{slug}/",
+            get_lastmod(item)
+        )
 
     # Guide pages: retain existing URL format
     for item in guides:
