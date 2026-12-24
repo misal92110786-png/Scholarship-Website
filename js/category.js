@@ -35,7 +35,16 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   const params = new URLSearchParams(window.location.search);
-  const type = params.get('type') || 'scholarships';
+  let type = params.get('type');
+
+  // Clean URL support: read slug from "/scholarships/" or "/scholarships"
+  if (!type) {
+    const segments = window.location.pathname
+      .split('/')
+      .filter(seg => seg && seg.toLowerCase() !== 'index.html' && seg.toLowerCase() !== 'category.html');
+    type = segments[segments.length - 1] || 'scholarships';
+  }
+
   const levelParam = params.get('level');
 
   const match = Data.categories.find(c => c.slug === type);
@@ -68,7 +77,7 @@ function updateSEO(category, levelParam, isValid) {
 
   if (hasListings) {
     tag.rel = 'canonical';
-    tag.href = `https://opportunitiesorbit.com/category.html?type=${category.slug}`;
+    tag.href = `https://opportunitiesorbit.com/${category.slug}/`;
   } else {
     tag.name = 'robots';
     tag.content = 'noindex';
@@ -181,7 +190,7 @@ function renderOtherCategories(currentSlug) {
   grid.innerHTML = others.map(c => {
     const count = Data.opportunities.filter(o => o.category === c.slug).length;
     return `
-      <a href="category.html?type=${c.slug}" class="pro-cat-card">
+      <a href="/${c.slug}/" class="pro-cat-card">
         <div class="pro-cat-icon"><i data-lucide="${CATEGORY_ICONS[c.slug] || 'folder-open'}"></i></div>
         <div class="pro-cat-info">
           <div class="pro-cat-name">${escapeHTML(c.name)}</div>

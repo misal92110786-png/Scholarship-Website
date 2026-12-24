@@ -9,13 +9,13 @@
   <meta property="og:site_name" content="OpportunitiesOrbit">
   <meta property="og:type" content="website">
   <meta name="description" content="Browse verified international opportunities by category, country, degree level, and funding status on OpportunitiesOrbit.">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/skeleton.css">
-  <link rel="stylesheet" href="css/header.css">
-  <link rel="stylesheet" href="css/footer.css">
-  <link rel="stylesheet" href="css/cards.css">
-  <link rel="stylesheet" href="css/forms.css">
-  <link rel="stylesheet" href="css/opportunity.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/skeleton.css">
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/cards.css">
+  <link rel="stylesheet" href="/css/forms.css">
+  <link rel="stylesheet" href="/css/opportunity.css">
   <style>
     .cat-filter-bar {
       display: flex;
@@ -67,7 +67,7 @@
 <div class="oc-topbar">
   <div class="oc-container oc-topbar-inner">
     <!-- BRAND LOGO WITH INLINE ORBIT ICON -->
-    <a href="index.html" class="oc-logo">
+    <a href="/" class="oc-logo">
       <svg class="oc-logo-icon" width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect width="40" height="40" rx="10" fill="#1b75bc"/>
         <circle cx="20" cy="20" r="9" stroke="#ffffff" stroke-width="2.5"/>
@@ -121,32 +121,32 @@
       </button>
 
       <nav class="oc-nav-links" id="mainNav">
-        <a href="index.html">HOME</a>
+        <a href="/">HOME</a>
         <div class="oc-dropdown">
-          <a href="category.html?type=scholarships" class="oc-dropbtn">SCHOLARSHIPS &#9662;</a>
+          <a href="/scholarships/" class="oc-dropbtn">SCHOLARSHIPS &#9662;</a>
           <div class="oc-dropdown-menu">
-            <a href="category.html?type=scholarships">All Scholarships</a>
-            <a href="category.html?type=scholarships&level=Bachelor's">Bachelor's Scholarships</a>
-            <a href="category.html?type=scholarships&level=Masters">Master's Scholarships</a>
-            <a href="category.html?type=scholarships&level=PhD">PhD Scholarships</a>
+            <a href="/scholarships/">All Scholarships</a>
+            <a href="/scholarships/?level=Bachelor's">Bachelor's Scholarships</a>
+            <a href="/scholarships/?level=Masters">Master's Scholarships</a>
+            <a href="/scholarships/?level=PhD">PhD Scholarships</a>
           </div>
         </div>
-        <a href="category.html?type=internships">INTERNSHIPS</a>
-        <a href="category.html?type=fellowships">FELLOWSHIPS</a>
-        <a href="category.html?type=grants">GRANTS</a>
-        <a href="search.html">EXPLORE</a>
+        <a href="/internships/">INTERNSHIPS</a>
+        <a href="/fellowships/">FELLOWSHIPS</a>
+        <a href="/grants/">GRANTS</a>
+        <a href="/search.html">EXPLORE</a>
         <div class="oc-dropdown">
-          <a href="blog.html" class="oc-dropbtn">BLOG &#9662;</a>
+          <a href="/blog.html" class="oc-dropbtn">BLOG &#9662;</a>
           <div class="oc-dropdown-menu">
-            <a href="blog.html">All Articles</a>
-            <a href="blog.html?cat=Technology">Technology</a>
+            <a href="/blog.html">All Articles</a>
+            <a href="/blog.html?cat=Technology">Technology</a>
           </div>
         </div>
-        <a href="guides.html">GUIDES</a>
-        <a href="about.html">ABOUT</a>
+        <a href="/guides.html">GUIDES</a>
+        <a href="/about.html">ABOUT</a>
       </nav>
 
-      <a href="search.html" class="oc-search-icon" title="Search" aria-label="Search"><i data-lucide="search" style="width:18px;height:18px;"></i></a>
+      <a href="/search.html" class="oc-search-icon" title="Search" aria-label="Search"><i data-lucide="search" style="width:18px;height:18px;"></i></a>
     </div>
   </header>
 
@@ -165,7 +165,7 @@
 
       <!-- BREADCRUMB -->
       <nav class="oc-breadcrumb" style="margin-bottom: 18px;">
-        <a href="index.html">Home</a>
+        <a href="/">Home</a>
         <span>/</span>
         <span id="crumbCurrent">Opportunities</span>
       </nav>
@@ -210,7 +210,7 @@
       <section>
         <div class="section-head">
           <h2>Explore Other Categories</h2>
-          <a href="search.html" class="link">View all &rarr;</a>
+          <a href="/search.html" class="link">View all &rarr;</a>
         </div>
         <div id="otherCategoriesGrid"></div>
       </section>
@@ -222,7 +222,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <a href="index.html" class="logo" style="display:inline-flex;align-items:center;gap:8px;">
+        <a href="/" class="logo" style="display:inline-flex;align-items:center;gap:8px;">
           <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <rect width="40" height="40" rx="10" fill="#1b75bc"/>
             <circle cx="20" cy="20" r="9" stroke="#ffffff" stroke-width="2.5"/>
@@ -235,21 +235,21 @@
       </div>
       <div>
         <h4>Opportunities</h4>
-        <a href="category.html?type=scholarships">Scholarships</a>
-        <a href="category.html?type=internships">Internships</a>
-        <a href="category.html?type=fellowships">Fellowships</a>
-        <a href="category.html?type=grants">Grants</a>
+        <a href="/scholarships/">Scholarships</a>
+        <a href="/internships/">Internships</a>
+        <a href="/fellowships/">Fellowships</a>
+        <a href="/grants/">Grants</a>
       </div>
       <div>
         <h4>Company</h4>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-        <a href="faq.html">FAQ</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/faq.html">FAQ</a>
       </div>
       <div>
         <h4>Legal</h4>
-        <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms.html">Terms</a>
+        <a href="/privacy-policy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -258,7 +258,7 @@
   </footer>
 
   <script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.min.js" defer></script>
-  <script src="js/data.js" defer></script>
-  <script src="js/category.js" defer></script>
+  <script src="/js/data.js" defer></script>
+  <script src="/js/category.js" defer></script>
 </body>
 </html>
