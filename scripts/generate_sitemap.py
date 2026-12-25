@@ -81,14 +81,17 @@ def main():
     for page in static_pages:
         add(SITE_URL + page)
 
-    # Category pages
+    # Category pages: clean URLs
     for item in categories:
-        slug = item.get("slug")
+        slug = str(item.get("slug", "")).strip()
 
-        if slug:
-            add(
-                SITE_URL + "/category.html?type=" + quote(str(slug), safe="")
-            )
+        if not slug:
+            continue
+
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+            raise ValueError(f"Invalid category slug: {slug}")
+
+        add(f"{SITE_URL}/{slug}/")
 
     # Opportunity pages: clean URLs
     for item in opportunities:
