@@ -93,6 +93,16 @@ def main():
 
         add(f"{SITE_URL}/{slug}/")
 
+    # Guide pages: retain existing URL format
+    for item in guides:
+        item_id = item.get("id")
+
+        if item_id is not None:
+            add(
+                f"{SITE_URL}/guide.html?id={quote(str(item_id), safe='')}",
+                get_lastmod(item)
+            )
+            
     # Opportunity pages: clean URLs
     for item in opportunities:
         opportunity_id = str(item.get("id", "")).strip()
