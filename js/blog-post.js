@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
           <section class="ibm-section ibm-submission-block">
             <h2>Explore Open Opportunities</h2>
-            <p>Ready to apply these strategies? Browse active international <a href="category.html?type=scholarships">scholarships</a>, <a href="category.html?type=internships">internships</a>, and <a href="category.html?type=fellowships">fellowships</a> currently accepting applications.</p>
+            <p>Ready to apply these strategies? Browse active international <a href="/scholarships/">scholarships</a>, <a href="/internships/">internships</a>, and <a href="/fellowships/">fellowships</a> currently accepting applications.</p>
             <div class="oc-apply-actions">
               <a href="search.html" class="oc-btn-apply">Browse Opportunities &rarr;</a>
               <a href="blog.html" class="oc-btn-secondary">All Blog Articles</a>

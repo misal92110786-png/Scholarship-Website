@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
           <section class="ibm-section ibm-submission-block">
             <h2>Next Steps</h2>
-            <p>Use this checklist as you prepare your documents, then explore open <a href="category.html?type=scholarships">scholarships</a> and <a href="category.html?type=fellowships">fellowships</a> tailored to your degree level.</p>
+            <p>Use this checklist as you prepare your documents, then explore open <a href="/scholarships/">scholarships</a> and <a href="/fellowships/">fellowships</a> tailored to your degree level.</p>
             <div class="oc-apply-actions">
               <a href="search.html" class="oc-btn-apply">Explore Opportunities &rarr;</a>
               <a href="guides.html" class="oc-btn-secondary">All Application Guides</a>
