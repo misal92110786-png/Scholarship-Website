@@ -81,11 +81,13 @@ def main():
     for page in static_pages:
         add(SITE_URL + page)
 
-    # Category pages: clean URLs
+    # Category pages: only those that have listings
+    used = {item.get("category") for item in opportunities}
+
     for item in categories:
         slug = str(item.get("slug", "")).strip()
 
-        if not slug:
+        if not slug or slug not in used:
             continue
 
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
