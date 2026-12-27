@@ -28,6 +28,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const ok = await Data.load();
   if (!ok || !Data.categories.length) {
+    if (document.getElementById('categoryGrid').children.length) return;
     document.getElementById('categoryCount').textContent = 'Unavailable';
     document.getElementById('categoryGrid').innerHTML =
       '<div class="empty"><h2>Could not load opportunities</h2><p>Please refresh the page.</p></div>';
@@ -67,6 +68,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 // ===== SEO =====
 function updateSEO(category, levelParam, isValid) {
+  if (document.querySelector('link[rel="canonical"]')) return;
   const heading = levelParam ? `${levelParam} ${category.name}` : category.name;
   document.title = `${heading} for International Students | OpportunitiesOrbit`;
   document.querySelector('meta[name="description"]').content =

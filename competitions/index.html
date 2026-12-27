@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Category — OpportunitiesOrbit</title>
+  <title>Competitions for International Students | OpportunitiesOrbit</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231b75bc'/%3E%3Ccircle cx='20' cy='20' r='9' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Cellipse cx='20' cy='20' rx='15' ry='6' transform='rotate(-25 20 20)' fill='none' stroke='%23f39200' stroke-width='3'/%3E%3Ccircle cx='31' cy='14' r='3.5' fill='%23f39200'/%3E%3C/svg%3E">
   <meta name="theme-color" content="#1b75bc">
   <meta property="og:site_name" content="OpportunitiesOrbit">
   <meta property="og:type" content="website">
-  <meta name="description" content="Browse verified international opportunities by category, country, degree level, and funding status on OpportunitiesOrbit.">
+  <meta name="description" content="Win prizes and recognition by competing in global challenges.">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/skeleton.css">
   <link rel="stylesheet" href="/css/header.css">
@@ -60,8 +60,10 @@
       background: #ffffff;
     }
   </style>
+  <link rel="canonical" href="https://opportunitiesorbit.com/competitions/">
+  <meta name="robots" content="noindex">
 </head>
-<body>
+<body data-category="competitions">
 
 <!-- TOP LOGO & SOCIAL BAR -->
 <div class="oc-topbar">
@@ -154,8 +156,8 @@
   <section class="hero" style="background: linear-gradient(135deg, #1b75bc 0%, #114a78 100%); padding: 42px 0;">
     <div class="container">
       <div id="categoryIcon" style="margin-bottom: 10px; color: #f39200;"></div>
-      <h1 id="categoryTitle">Opportunities</h1>
-      <p id="categoryDesc">Browse verified international opportunities worldwide.</p>
+      <h1 id="categoryTitle">Competitions</h1>
+      <p id="categoryDesc">Win prizes and recognition by competing in global challenges.</p>
     </div>
   </section>
 
@@ -167,12 +169,12 @@
       <nav class="oc-breadcrumb" style="margin-bottom: 18px;">
         <a href="/">Home</a>
         <span>/</span>
-        <span id="crumbCurrent">Opportunities</span>
+        <span id="crumbCurrent">Competitions</span>
       </nav>
 
       <!-- FILTER BAR -->
       <div class="cat-filter-bar">
-        <span class="cat-count-pill" id="categoryCount">Loading...</span>
+        <span class="cat-count-pill" id="categoryCount">0 available</span>
 
         <div class="cat-selects">
           <select id="catFilterCountry" aria-label="Filter by country">
