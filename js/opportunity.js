@@ -300,6 +300,9 @@ function renderDetail(op) {
 
 // ===== FORMATTED CONTENT RENDERER =====
 
+
+// ===== FORMATTED CONTENT RENDERER =====
+
 function renderFormattedContent(raw, op) {
   if (!raw) return '';
 
@@ -310,6 +313,7 @@ function renderFormattedContent(raw, op) {
 
   let html = '';
   let paragraph = [];
+  let listItems = [];
 
   function flushParagraph() {
     if (paragraph.length) {
@@ -318,23 +322,57 @@ function renderFormattedContent(raw, op) {
     }
   }
 
+  function flushList() {
+    if (listItems.length) {
+      html += `<ul class="ibm-list">${listItems
+        .map(item => `<li>${renderInlineLinks(item, op)}</li>`)
+        .join('')}</ul>`;
+
+      listItems = [];
+    }
+  }
+
   lines.forEach(line => {
     const trimmed = line.trim();
 
     if (!trimmed) {
       flushParagraph();
+      flushList();
       return;
     }
 
-    // Automatically recognize ANY ALL-CAPS heading ending with ":" (e.g., SELECTION PROCESS:, IMPORTANT NOTES:, etc.)
-    const headingMatch = trimmed.match(/^([A-Z][A-Z0-9\s&/\-]{2,60})\s*:\s*(.*)$/);
+    // Markdown headings: #, ## and ###
+    const markdownHeading = trimmed.match(/^(#{1,3})\s+(.+)$/);
+
+    if (markdownHeading) {
+      flushParagraph();
+      flushList();
+
+      const level = markdownHeading[1].length;
+      const tag = level === 3 ? 'h3' : 'h2';
+
+      html += `<${tag} style="margin-top: 28px;">${renderInlineLinks(
+        markdownHeading[2],
+        op
+      )}</${tag}>`;
+
+      return;
+    }
+
+    // Existing uppercase headings ending with a colon
+    const headingMatch = trimmed.match(
+      /^([A-Z][A-Z0-9\s&/\-]{2,60})\s*:\s*(.*)$/
+    );
 
     if (headingMatch) {
       flushParagraph();
+      flushList();
 
       const formattedTitle = formatHeadingTitle(headingMatch[1]);
-      // Render as <h2> so it matches "Financial Coverage & Benefits" style exactly
-      html += `<h2 style="margin-top: 28px;">${escapeHTML(formattedTitle)}</h2>`;
+
+      html += `<h2 style="margin-top: 28px;">${escapeHTML(
+        formattedTitle
+      )}</h2>`;
 
       if (headingMatch[2]) {
         html += `<p>${renderInlineLinks(headingMatch[2], op)}</p>`;
@@ -343,34 +381,38 @@ function renderFormattedContent(raw, op) {
       return;
     }
 
-    // Recognize bullet points
+    // Markdown bullet points
     if (/^[-•*]\s+/.test(trimmed)) {
       flushParagraph();
 
       const item = trimmed.replace(/^[-•*]\s+/, '');
-
-      html += `<ul class="ibm-list"><li>${renderInlineLinks(item, op)}</li></ul>`;
+      listItems.push(item);
 
       return;
     }
 
-    // Recognize numbered steps (bold only the label, normal weight for text)
+    // Numbered steps
     const stepMatch = trimmed.match(
       /^((?:Step\s*)?\d+[.)\-:]?)\s*(.+)$/i
     );
 
     if (stepMatch) {
       flushParagraph();
+      flushList();
 
-      html += `<p><strong>${escapeHTML(stepMatch[1])}</strong> ${renderInlineLinks(stepMatch[2], op)}</p>`;
+      html += `<p><strong>${escapeHTML(
+        stepMatch[1]
+      )}</strong> ${renderInlineLinks(stepMatch[2], op)}</p>`;
 
       return;
     }
 
+    flushList();
     paragraph.push(trimmed);
   });
 
   flushParagraph();
+  flushList();
 
   return html;
 }
@@ -394,29 +436,49 @@ function formatHeadingTitle(str) {
 
 // ===== INLINE LINKS =====
 
+
+// ===== INLINE LINKS AND MARKDOWN FORMATTING =====
+
 function renderInlineLinks(text, op) {
-  // Temporarily protect existing <a ...>...</a> tags before escaping HTML
+
+  // Protect existing anchor tags
   const savedLinks = [];
+
   const protectedText = String(text).replace(
     /<a\s+[^>]*href=["']([^"']+)["'][^>]*>(.*?)<\/a>/gi,
     (_, href, label) => {
       const token = `__SAVED_LINK_${savedLinks.length}__`;
+
       savedLinks.push(
         `<a href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(label)}</a>`
       );
+
       return token;
     }
   );
 
+  // Escape HTML for safety
   let html = escapeHTML(protectedText);
 
-  // Markdown links: [Official Website](https://example.com)
+  // Markdown links
   html = html.replace(
     /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
     '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
   );
 
-  // Restore protected <a> tags
+  // Bold text: **Example**
+  html = html.replace(
+    /\*\*(.+?)\*\*/g,
+    '<strong>$1</strong>'
+  );
+
+  // Italic text: *Example*
+  html = html.replace(
+    /(^|[^*])\*([^*\n]+)\*(?!\*)/g,
+    '$1<em>$2</em>'
+  );
+
+  // Restore protected links
   savedLinks.forEach((linkHtml, idx) => {
     html = html.replace(`__SAVED_LINK_${idx}__`, linkHtml);
   });
@@ -437,6 +499,7 @@ function renderInlineLinks(text, op) {
 
   return html;
 }
+
 
 // ===== SPLIT BENEFITS AND ELIGIBILITY =====
 
