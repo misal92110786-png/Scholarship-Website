@@ -303,6 +303,7 @@ function renderDetail(op) {
 
 // ===== FORMATTED CONTENT RENDERER =====
 
+
 function renderFormattedContent(raw, op) {
   if (!raw) return '';
 
@@ -327,21 +328,113 @@ function renderFormattedContent(raw, op) {
       html += `<ul class="ibm-list">${listItems
         .map(item => `<li>${renderInlineLinks(item, op)}</li>`)
         .join('')}</ul>`;
-
       listItems = [];
     }
   }
 
-  lines.forEach(line => {
-    const trimmed = line.trim();
+  function getTableCells(line) {
+    return line.trim()
+      .replace(/^\|/, '')
+      .replace(/\|$/, '')
+      .split('|')
+      .map(cell => cell.trim());
+  }
+
+  function isTableSeparator(line) {
+    return /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?$/.test(
+      line.trim()
+    );
+  }
+
+  function renderTable(rows) {
+    if (rows.length < 2) return '';
+
+    const headers = getTableCells(rows[0]);
+    const bodyRows = rows.slice(1);
+
+    let table = `
+      <div style="width:100%; overflow-x:auto; margin:20px 0;">
+        <table style="
+          width:100%;
+          border-collapse:collapse;
+          font-size:15px;
+          line-height:1.6;
+        ">
+          <thead>
+            <tr>
+              ${headers.map(cell => `
+                <th style="
+                  background:#1b75bc;
+                  color:#fff;
+                  padding:12px;
+                  text-align:left;
+                  border:1px solid #ddd;
+                ">${renderInlineLinks(cell, op)}</th>
+              `).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            ${bodyRows.map(row => {
+              const cells = getTableCells(row);
+
+              return `
+                <tr>
+                  ${headers.map((_, index) => `
+                    <td style="
+                      padding:11px 12px;
+                      border:1px solid #ddd;
+                      vertical-align:top;
+                    ">${renderInlineLinks(cells[index] || '', op)}</td>
+                  `).join('')}
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    return table;
+  }
+
+  let i = 0;
+
+  while (i < lines.length) {
+    const trimmed = lines[i].trim();
 
     if (!trimmed) {
       flushParagraph();
       flushList();
-      return;
+      i++;
+      continue;
     }
 
-    // Markdown headings: #, ## and ###
+    // Markdown table
+    if (
+      trimmed.includes('|') &&
+      i + 1 < lines.length &&
+      isTableSeparator(lines[i + 1])
+    ) {
+      flushParagraph();
+      flushList();
+
+      const tableRows = [trimmed];
+      i += 2;
+
+      while (
+        i < lines.length &&
+        lines[i].trim().includes('|') &&
+        lines[i].trim() !== ''
+      ) {
+        tableRows.push(lines[i].trim());
+        i++;
+      }
+
+      html += renderTable(tableRows);
+      continue;
+    }
+
+    // Markdown headings
     const markdownHeading = trimmed.match(/^(#{1,3})\s+(.+)$/);
 
     if (markdownHeading) {
@@ -351,15 +444,16 @@ function renderFormattedContent(raw, op) {
       const level = markdownHeading[1].length;
       const tag = level === 3 ? 'h3' : 'h2';
 
-      html += `<${tag} style="margin-top: 28px;">${renderInlineLinks(
+      html += `<${tag} style="margin-top:28px;">${renderInlineLinks(
         markdownHeading[2],
         op
       )}</${tag}>`;
 
-      return;
+      i++;
+      continue;
     }
 
-    // Existing uppercase headings ending with a colon
+    // Existing uppercase headings
     const headingMatch = trimmed.match(
       /^([A-Z][A-Z0-9\s&/\-]{2,60})\s*:\s*(.*)$/
     );
@@ -370,7 +464,7 @@ function renderFormattedContent(raw, op) {
 
       const formattedTitle = formatHeadingTitle(headingMatch[1]);
 
-      html += `<h2 style="margin-top: 28px;">${escapeHTML(
+      html += `<h2 style="margin-top:28px;">${escapeHTML(
         formattedTitle
       )}</h2>`;
 
@@ -378,17 +472,18 @@ function renderFormattedContent(raw, op) {
         html += `<p>${renderInlineLinks(headingMatch[2], op)}</p>`;
       }
 
-      return;
+      i++;
+      continue;
     }
 
-    // Markdown bullet points
+    // Bullet points
     if (/^[-•*]\s+/.test(trimmed)) {
       flushParagraph();
 
-      const item = trimmed.replace(/^[-•*]\s+/, '');
-      listItems.push(item);
+      listItems.push(trimmed.replace(/^[-•*]\s+/, ''));
 
-      return;
+      i++;
+      continue;
     }
 
     // Numbered steps
@@ -404,12 +499,14 @@ function renderFormattedContent(raw, op) {
         stepMatch[1]
       )}</strong> ${renderInlineLinks(stepMatch[2], op)}</p>`;
 
-      return;
+      i++;
+      continue;
     }
 
     flushList();
     paragraph.push(trimmed);
-  });
+    i++;
+  }
 
   flushParagraph();
   flushList();
